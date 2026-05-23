@@ -1,0 +1,10 @@
+element_id,page_label,page_url,html_tag,visible_text,interaction,playwright_locator,test_coverage_notes
+E001,orders,https://shop-buddy-app-67.lovable.app/orders,heading,My Orders,assert_visible,page.get_by_text(/My Orders/i),US07 page title
+E002,header,https://shop-buddy-app-67.lovable.app/,button,user icon,click,page.locator('button:has(svg > path[d^="M19 21v-2"])'),US07 open profile menu
+E003,menu,https://shop-buddy-app-67.lovable.app/,menuitem,My Orders,click,page.get_by_role('menuitem' name=/My Orders/i),US07 navigation
+E004,orders,https://shop-buddy-app-67.lovable.app/orders,span,Pending Confirmation,assert_visible,page.get_by_text('Pending Confirmation'),US07 AC1
+E005,orders,https://shop-buddy-app-67.lovable.app/orders,button,Cancel Order,click,page.get_by_role('button' name=/Cancel Order/i),US07 AC5
+E006,orders,https://shop-buddy-app-67.lovable.app/orders,span,Confirmed,assert_visible,page.get_by_text('Confirmed'),US07 AC2 admin-only
+E007,orders,https://shop-buddy-app-67.lovable.app/orders,span,Shipped,assert_visible,page.get_by_text('Shipped'),US07 AC3 admin-only
+E008,orders,https://shop-buddy-app-67.lovable.app/orders,span,Delivered,assert_visible,page.get_by_text('Delivered'),US07 AC4 admin-only
+E009,orders,https://shop-buddy-app-67.lovable.app/orders,span,Cancelled,assert_visible,page.get_by_text('Cancelled'),US07 AC5 after cancel

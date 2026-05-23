@@ -1,0 +1,10 @@
+﻿step,action,url,result,note
+1,goto /login,https://shop-buddy-app-67.lovable.app/login,https://shop-buddy-app-67.lovable.app/login,
+2,fill email via input[type='email'],https://shop-buddy-app-67.lovable.app/login,OK,
+3,fill password via input[type='password'],https://shop-buddy-app-67.lovable.app/login,OK,
+4,click submit via 'form button[type='submit']',https://shop-buddy-app-67.lovable.app/login,clicked,
+4,post-submit URL check,https://shop-buddy-app-67.lovable.app/,LOGGED_IN,
+5,goto /cart,https://shop-buddy-app-67.lovable.app/cart,https://shop-buddy-app-67.lovable.app/cart,
+6,click checkout via 'button:has-text('Proceed to Checkout')',https://shop-buddy-app-67.lovable.app/checkout,clicked,
+6,post-checkout URL,https://shop-buddy-app-67.lovable.app/checkout,https://shop-buddy-app-67.lovable.app/checkout,
+7,scrape checkout page,https://shop-buddy-app-67.lovable.app/checkout,DONE,

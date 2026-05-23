@@ -1,0 +1,42 @@
+TC name,Summary,Pre-condition,Steps,Actions,Expectation ,Test Data,,
+US02_AC1_TC01_PositiveNavigation,Verify successful navigation to the Login page from the Home page.,User is an unauthenticated Guest on the Home page.,1,"Locate the ""Login"" button in the header section of the page.","The ""Login"" button is visible and clickable.",N/A,,
+,,,2,"Click the ""Login"" button.","1. The system redirects the user to the URL ending in /login.  2. The page title is exactly ""Login"" (case-sensitive).",N/A,,
+US02_AC2_TC01_SuccessfulLogin,Verify successful login with correct and exact credentials.,A user account with the email test.user@example.com already exists in the system.,1,Navigate to the Login page (/login).,The Login page is displayed.,N/A,,
+,,,2,"Enter the valid, existing email address.",Email is entered successfully.,email: test.user@example.com,,
+,,,3,Enter the corresponding valid password.,Password is entered successfully.,password: P@ssword123,,
+,,,4,"Click the ""Log In"" button.","1. User is redirected to the Home page.  
+2. A user icon is displayed in the header.  
+3. Clicking the user icon reveals a dropdown containing a ""Logout"" option.",N/A,,
+US02_AC2_TC02_CaseSensitiveFailure,Verify login fails with correct password but incorrect email casing (Case-Sensitive).,A user account with the email test.user@example.com already exists in the system.,1,Navigate to the Login page (/login).,The Login page is displayed.,N/A,,
+,,,2,Enter the existing email but with different casing.,Email is entered successfully.,email: Test.User@example.com,,
+,,,3,Enter the correct password for the original account.,Password is entered successfully.,password: P@ssword123,,
+,,,4,"Click the ""Log In"" button.","1. The error message ""Invalid email or password"" is displayed.  2. User remains on the Login page.",N/A,,
+US02_AC3_TC01_EmptyEmail,"Verify ""Log In"" button is disabled when Email field is empty.",A user account (test.user@example.com) exists. User is on the Login page.,1,Enter a password.,Password is entered.,password: P@ssword123,,
+,,,2,"Observe the ""Log In"" button.","The ""Log In"" button is disabled/unclickable.",N/A,,
+US02_AC3_TC02_EmptyPassword,"Verify ""Log In"" button is disabled when Password field is empty.",A user account (test.user@example.com) exists. User is on the Login page.,1,Enter an email.,Email is entered.,email: test.user@example.com,,
+,,,2,"Observe the ""Log In"" button.","The ""Log In"" button is disabled/unclickable.",N/A,,
+US02_AC3_TC03_BothEmpty,"Verify ""Log In"" button is disabled when both fields are empty.",A user account (test.user@example.com) exists. User is on the Login page.,1,"Observe the ""Log In"" button.","The ""Log In"" button is disabled/unclickable.",N/A,,
+US02_AC3_TC04_IncorrectPassword,"Verify error for correct email, incorrect password.",A user account (test.user@example.com/P@ssword123) exists. User is on the Login page.,1,Enter the valid email.,Email is entered.,email: test.user@example.com,,
+,,,2,Enter an incorrect password.,Password is entered.,password: WrongP@ss123,,
+,,,3,"Click ""Log In"".","The error ""Invalid email or password"" is displayed at the top of the email field.",N/A,,
+US02_AC3_TC05_MalformedPassword,"Verify error for correct email, malformed password.",A user account (test.user@example.com/P@ssword123) exists. User is on the Login page.,1,Enter the valid email.,Email is entered.,email: test.user@example.com,,
+,,,2,Enter a syntactically invalid password.,Password is entered.,password: short,,
+,,,3,"Click ""Log In"".","The error ""Invalid email or password"" is displayed at the top of the email field.",N/A,,
+US02_AC3_TC06_NonRegisteredEmail,Verify error for non-registered email.,A user account (test.user@example.com) exists. User is on the Login page.,1,Enter a non-registered email.,Email is entered.,email: nonexistent@example.com,,
+,,,2,Enter any password.,Password is entered.,password: AnyP@ss12_,,
+,,,3,"Click ""Log In"".","The error ""Invalid email or password"" is displayed at the top of the email field.",N/A,,
+US02_AC3_TC07_SpaceInUsername,Verify error for email with space in username.,A user account (test.user@example.com) exists. User is on the Login page.,1,Enter an email with a space in the username.,Email is entered.,email: test user@example.com,,
+,,,2,Enter any password.,Password is entered.,password: AnyP@ss12_,,
+,,,3,"Click ""Log In"".","The error ""Invalid email or password"" is displayed at the top of the email field.",N/A,,Message: A part followed by '@' should not contain the symbol ' '.
+US02_AC3_TC08_SpaceInDomain,Verify error for email with space in domain.,A user account (test.user@example.com) exists. User is on the Login page.,1,Enter an email with a space in the domain.,Email is entered.,email: test@exam ple.com,,
+,,,2,Enter any password.,Password is entered.,password: AnyP@ss12_,,
+,,,3,"Click ""Log In"".","The error ""Invalid email or password"" is displayed at the top of the email field.",N/A,,Message: A part following '@' should not contain the symbol ' '.
+US02_AC3_TC09_MissingAtSymbol,Verify error for email missing the '@' symbol.,A user account (test.user@example.com) exists. User is on the Login page.,1,Enter an email missing the '@' symbol.,Email is entered.,email: test.example.com,,
+,,,2,Enter any password.,Password is entered.,password: AnyP@ss12_,,
+,,,3,"Click ""Log In"".","The error ""Invalid email or password"" is displayed at the top of the email field.",N/A,,Message: Please include an '@' in the email address. 'test.example.com' is missing an '@'
+US02_AC3_TC10_MissingUsername,Verify error for email missing the username.,A user account (test.user@example.com) exists. User is on the Login page.,1,Enter an email missing the username.,Email is entered.,email: @example.com,,
+,,,2,Enter any password.,Password is entered.,password: AnyP@ss12_,,
+,,,3,"Click ""Log In"".","The error ""Invalid email or password"" is displayed at the top of the email field.",N/A,,Message: Please enter a part followed by '@'. '@example.com' is incompleted
+US02_AC3_TC11_MissingDomain,Verify error for email missing the domain.,A user account (test.user@example.com) exists. User is on the Login page.,1,Enter an email missing the domain.,Email is entered.,email: test@,,
+,,,2,Enter any password.,Password is entered.,password: AnyP@ss12_,,
+,,,3,"Click ""Log In"".","The error ""Invalid email or password"" is displayed at the top of the email field.",N/A,,Message: Please enter a part following '@'. 'test@' is incompleted

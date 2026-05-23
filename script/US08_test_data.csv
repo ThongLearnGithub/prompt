@@ -1,0 +1,6 @@
+tc_id,tc_group,action,target_url,expected_result,expected_message,notes
+US08_AC1_Guest Access Limitation,guest_add_cart,add_to_cart,,login_or_toast,Please login to add items to cart,Guest clicks Add on home
+US08_AC2_Customer Access Limitation & Data Privacy,customer_orders,view_orders,/orders,no_admin_modules,,Customer must not see Admin Dashboard links
+US08_AC3_Customer Direct URL Access Protection,block_admin_url,direct_nav,/admin/dashboard,blocked,404,Customer blocked from admin URL
+US08_AC4_Administrator Authority,admin_crud,admin_panel,/admin/users,skip,,No admin credentials in test environment
+US08_AC5_Staff Permissions,staff_inventory,staff_panel,/admin/inventory,skip,,No staff credentials in test environment

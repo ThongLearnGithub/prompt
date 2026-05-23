@@ -1,0 +1,14 @@
+TC name,Summary,Pre-condition,Steps,Actions,Expectation,Test Data,Actual Result
+US05_AC1_Add successfully a single product to the shopping cart,Add single in-stock product to cart,Logged in successfully to the E-Commerce Tool,1,Click on Products that in Sales,Display Page show detail of Products,,
+,,,2,"Click on ""Add to Cart"" button","Notify shows ""Added to cart"" and cart badge updates count quantity by 1",,
+US05_AC2_Update Cart Quantity,Update cart item quantity and total,The items are in stock with valid quantity,1,Click on cart badge,Show exactly number of total and exactly number of prices,,
+,,,2,"Click on ""+"" button next to the item",Number of items updates count +1 and price update exactly calculating,,
+,,,3,"Click on ""-"" button next to the item",Number of items updates count -1 and price update exactly calculating,,
+US05_AC3_Remove Item from Cart,Remove item from shopping cart,The items are in stock with valid quantity,1,"Click on ""-"" button next to the item when 1 item left","Item disappear and notify ""Your cart is empty"" with button ""Continue Shopping""",,
+,,,2,Change product quantity to 0,,,
+,,,3,Click on Remove button,The Item is deleted in any number of that Item,,
+US05_AC4_Add same product multiple times (Cumulative Addition),Add same product multiple times and increase quantity,Already added an Item,1,"Click on ""Add"" button of added Item again in Main page","Notify ""Added to cart""
+Item badge update exactly quantity",,
+US05_AC5_Add Product exceeding available stock,Prevent adding product exceeding available stock,There is an item has limited available stock,1,"Click ""+"" button until number larger than <number> represented ""In Stock""","Notify ""Only <number> items available"" where <number> correspond to number that existed in ""In Stock"" in Product Detail",,
+US05_AC6_Add product out of stock,Prevent adding out-of-stock product to cart,Choose product that out-of-stock,1,"Click on ""Add"" button of product","""Add"" button now changed to ""Out of stock"" and can not clickable
+Item badge doesn't update new quantity",,

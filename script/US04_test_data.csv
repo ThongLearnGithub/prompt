@@ -1,0 +1,11 @@
+tc_id,tc_group,keyword,expected_result,expected_product,excluded_product,expected_message,notes
+US04_AC1_TC01_ValidKeyword,valid_keyword,Wireless Bluetooth Headphones,found,Wireless Bluetooth Headphones,,,"Full exact name – ELEC-001 $79.99"
+US04_AC2_TC01_InvalidKeyword,invalid_keyword,Galaxy Note,not_found,,,No results found,"No product in catalogue matches this name"
+US04_AC3_TC01_EmptySearch,empty_search,,no_action,,,,All 15 products remain visible; no error shown
+US04_AC4_TC01_CaseInsensitive_Lower,case_insensitive,running sneakers,found,Running Sneakers,,,lowercase → CLTH-003 $89.99
+US04_AC4_TC01_CaseInsensitive_Upper,case_insensitive,RUNNING SNEAKERS,found,Running Sneakers,,,UPPERCASE → same result
+US04_EC_TC01_PartialMatch,partial_match,Wireless,found,Wireless Bluetooth Headphones,,,"Partial: 'Wireless' matches Wireless Bluetooth Headphones"
+US04_EC_TC02_AndLogic_Found,and_logic,Classic Cotton T-Shirt,found,Classic Cotton T-Shirt,,,Multi-word → exact product CLTH-001 $19.99 appears
+US04_EC_TC02_AndLogic_Excluded,and_logic_exclude,Classic Cotton T-Shirt,not_in_results,,Winter Jacket,,Winter Jacket (CLTH-004) must NOT appear
+US04_EC_TC03_SpecialChars,special_chars,Headphones!@#,not_found,,,No product found.,"Special chars appended to real word – no match expected"
+US04_EC_TC04_TrimWhitespace,trim_whitespace, Smart Watch Pro ,found,Smart Watch Pro,,,"Leading + trailing spaces around real product name ELEC-002"

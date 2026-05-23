@@ -1,0 +1,77 @@
+TC name,Summary,Pre-condition,Steps,Actions,Expectation,Test Data,Actual Result
+US06_AC1_TC01_NavigateToCheckout,Verify successful navigation to the Checkout page from the Shopping Cart page.,"A user is successfully logged in. The user has at least one item in their shopping cart. The user is currently on the ""Shopping Cart"" page.",1,"Locate the ""Checkout"" button on the ""Shopping Cart"" page.","The ""Checkout"" button is visible and clickable.",,
+,,,2,"Click the ""Checkout"" button.","1. The system redirects the user to the URL ending in /checkout.  2. The page title is exactly ""Checkout"" (case-sensitive).",,
+US06_AC1_TC02_HiddenButtonEmptyCart,"Verify the ""Checkout"" button is hidden when the cart is empty (Business Rule).","A user is successfully logged in. The user's shopping cart is empty. The user is currently on the ""Shopping Cart"" page.",1,"Observe the area where the ""Checkout"" button is usually displayed.","1. The ""Checkout"" button is not visible/is hidden. 
+2. Show ""Your cart is empty"" on the screen.",,
+US06_AC2_TC03_BackFromConfirmation,"Verify user cannot resubmit an order by clicking ""Back"" from the confirmation page.",User has just successfully placed an order and is on the Order Confirmation page (/order-confirmation/...).,1,"Click the browser's ""Back"" button.","1. The user is not taken back to the pre-filled checkout form.  
+2. The user is safely redirected to either the Home page or their ""My Orders"" page.",,
+US06_AC2_TC01_SuccessfulOrder,"Verify successful order creation with valid data and ""Cash on Delivery"" payment.","1. User is logged in.  
+2. User has one item in the cart: ""Product A"" (Quantity: 2, Price: 50,000 VND each).  
+3. User is on the Checkout page (/checkout).",1,"Check the ""Total Amount"" displayed on the page.","The total amount is correctly calculated and displayed as ""100,000 VND"".",,
+,,,2,"Enter a valid name in the ""Name"" field.",Name is entered successfully.,Name: Nguyen Van A,
+,,,3,"Enter a valid Vietnamese shipping address in the ""Shipping Address"" field.",Address is entered successfully.,"Shipping Address: 123 Vo Van Tan, Phuong 6, Quan 3, Thanh pho Ho Chi Minh",
+,,,4,"Enter a valid Vietnamese phone number in the ""Phone Number"" field.",Phone number is entered successfully.,Phone Number: 0912345678,
+,,,5,"Select ""Cash on Delivery"" as the payment method.","The ""Cash on Delivery"" option is successfully selected.",,
+,,,6,"Click the ""Place Order"" button.","1. User is redirected to a URL starting with /order-confirmation/.  
+2. The ""Order Confirmation"" page is displayed.  
+3. A non-empty ""Order ID"" is displayed on the page.",,
+US06_AC3_TC01_EmptyName,"Verify error message when ""Name"" field is empty.",User is logged in and on the Checkout page (/checkout) with items in their cart.,1,"Fill in the ""Shipping Address"" and ""Phone Number"" fields with valid data.",Phone and Address are entered successfully.,"Phone: 0912345678
+Address: 123 Vo Van Tan, Phuong 6, Quan 3, Thanh pho Ho Chi Minh",
+,,,2,"Click the ""Place Order"" button.","1. The error message ""Name is required"" is displayed below the Name field.  
+2. User remains on the Checkout page and no order is created.",,
+US06_AC3_TC02_EmptyAddress,"Verify error message when ""Shipping Address"" field is empty.",User is logged in and on the Checkout page (/checkout) with items in their cart.,1,"Fill in the ""Name"" and ""Phone Number"" fields with valid data.",Name and Phone Number are entered successfully.,"Name: Nguyen Van A  
+Phone: 0912345678",
+,,,2,"Click the ""Place Order"" button.","1. The error message ""Shipping Address is required"" is displayed below the Shipping Address field.  
+2. User remains on the Checkout page and no order is created.",,
+US06_AC3_TC03_EmptyPhone,"Verify error message when ""Phone Number"" field is empty.",User is logged in and on the Checkout page (/checkout) with items in their cart.,1,"Fill in the ""Name"" and ""Shipping Address"" fields with valid data.",Name and Address are entered successfully.,"Name: Nguyen Van A  
+Address: 123 Vo Van Tan, Phuong 6, Quan 3, Thanh pho Ho Chi Minh",
+,,,2,"Click the ""Place Order"" button.","1. The error message ""Phone Number is required"" is displayed below the Phone Number field.  
+2. User remains on the Checkout page and no order is created.",,
+US06_AC3_TC04_AllEmpty,Verify multiple error messages appear when all mandatory fields are empty.,User is logged in and on the Checkout page (/checkout) with items in their cart.,1,"Leave ""Name"", ""Shipping Address"", and ""Phone Number"" fields blank.",All fields are empty.,,
+,,,2,"Click the ""Place Order"" button.","1. An error message appears below each of the three mandatory fields (Name is required, Shipping Address is required, Phone Number is required).  
+2. User remains on the Checkout page and no order is created.",,
+US06_AC3_TC05_EmptyNameAndAddress,Verify error messages when Name and Shipping Address are empty.,User is logged in and on the Checkout page (/checkout) with items in their cart.,1,"Fill in the ""Phone Number"" field with valid data.",Phone Number is entered successfully.,Phone: 0912345678,
+,,,2,"Leave ""Name"" and ""Shipping Address"" fields blank.",Fields are empty.,,
+,,,3,"Click the ""Place Order"" button.","1. The error ""Name is required"" appears below the Name field.  
+2. The error ""Shipping Address is required"" appears below the Shipping Address field.  
+3. User remains on the Checkout page and no order is created.",,
+US06_AC3_TC06_EmptyNameAndPhone,Verify error messages when Name and Phone Number are empty.,User is logged in and on the Checkout page (/checkout) with items in their cart.,1,"Fill in the ""Shipping Address"" field with valid data.",Address is entered successfully.,Address: 123 Vo Van Tan...,
+,,,2,"Leave ""Name"" and ""Phone Number"" fields blank.",Fields are empty.,,
+,,,3,"Click the ""Place Order"" button.","1. The error ""Name is required"" appears below the Name field.  
+2. The error ""Phone Number is required"" appears below the Phone Number field.  
+3. User remains on the Checkout page and no order is created.",,
+US06_AC3_TC07_EmptyAddressAndPhone,Verify error messages when Shipping Address and Phone Number are empty.,User is logged in and on the Checkout page (/checkout) with items in their cart.,1,"Fill in the ""Name"" field with valid data.",Name is entered successfully.,Name: Nguyen Van A,
+,,,2,"Leave ""Shipping Address"" and ""Phone Number"" fields blank.",Fields are empty.,,
+,,,3,"Click the ""Place Order"" button.","1. The error ""Shipping Address is required"" appears below the Shipping Address field.  
+2. The error ""Phone Number is required"" appears below the Phone Number field.  
+3. User remains on the Checkout page and no order is created.",,
+US06_AC3_TC08_ClearNameError,"Verify ""Name"" error is cleared after re-submitting the form with a valid name.",User is on the Checkout page (/checkout) with items in their cart.,1,"Leave the ""Name"" field empty, but fill in all other mandatory fields.",Address and Phone are filled.,"Address: 123 Vo Van Tan, Phuong 6, Quan 3, Thanh pho Ho Chi Minh
+Phone: 0912345678",
+,,,2,"Click the ""Place Order"" button.","The error ""Name is required"" is displayed below the Name field. User remains on the page.",,
+,,,3,"Enter a valid name in the ""Name"" field.","Name is entered. The ""Name is required"" error message remains visible.",Name: Nguyen Van A,
+,,,4,"Click the ""Place Order"" button a second time.","The ""Name is required"" error message disappears, and the order is successfully placed (user is redirected to the order confirmation page).",,
+US06_AC3_TC09_ClearPhoneError,"Verify ""Phone"" error is cleared after re-submitting the form with a valid phone number.",User is on the Checkout page (/checkout) with items in their cart.,1,"Leave the ""Phone Number"" field empty, but fill in all other mandatory fields.",Name and Address are filled.,"Name: Nguyen Van A  
+Address: 123 Vo Van Tan, Phuong 6, Quan 3, Thanh pho Ho Chi Minh",
+,,,2,"Click the ""Place Order"" button.","The error ""Phone Number is required"" is displayed below the Phone Number field. User remains on the page.",,
+,,,3,"Enter a valid phone number in the ""Phone Number"" field.","Phone number is entered. The ""Phone Number is required"" error message remains visible.",Phone: 0912345678,
+,,,4,"Click the ""Place Order"" button a second time.","The ""Phone Number is required"" error message disappears, and the order is successfully placed (user is redirected to the order confirmation page).",,
+US06_AC3_TC10_ClearAddressError,"Verify ""Address"" error is cleared after re-submitting the form with a valid address.",User is on the Checkout page (/checkout) with items in their cart.,1,"Leave the ""Shipping Address"" field empty, but fill in all other mandatory fields.",Name and Phone are filled.,Name: Nguyen Van A  Phone: 0912345678,
+,,,2,"Click the ""Place Order"" button.","The error ""Shipping Address is required"" is displayed below the Shipping Address field. User remains on the page.",,
+,,,3,"Enter a valid address in the ""Shipping Address"" field.","Address is entered. The ""Shipping Address is required"" error message remains visible.","Address: 123 Vo Van Tan, Phuong 6, Quan 3, Thanh pho Ho Chi Minh",
+,,,4,"Click the ""Place Order"" button a second time.","The ""Shipping Address is required"" error message disappears, and the order is successfully placed (user is redirected to the order confirmation page).",,
+US06_AC3_TC11_InvalidPhoneFormat,"Verify error for invalid characters in ""Phone Number"" field.",User is on the Checkout page (/checkout).,1,Enter a phone number containing letters and fill all other fields correctly.,All fields are filled.,"Name: Nguyen Van A  
+Address: 123 Vo Van Tan...  
+Phone: 09123abcde",
+,,,2,"Click ""Place Order"".","An error like ""Valid phone number required"" is displayed. Order is not placed.",,
+US06_AC3_TC12_PhoneWithLetters,Verify error for phone number with letters.,User is on the Checkout page.,1,Enter a phone number containing letters. Fill other fields correctly.,Fields are filled.,Phone: 0912abcde,
+,,,2,"Click ""Place Order"".","The error ""Valid phone number required"" is displayed.",,
+US06_AC3_TC13_PhoneWithMinus,Verify error for phone number with hyphen-minus.,User is on the Checkout page.,1,Enter a phone number containing hyphen-minus. Fill other fields correctly.,Fields are filled.,Phone: 0912-345-678,
+,,,2,"Click ""Place Order"".","The error ""Valid phone number required"" is displayed.",,
+US06_AC3_TC14_PhoneWithMinus,Verify error for phone number with special characters.,User is on the Checkout page.,1,Enter a phone number containing symbols. Fill other fields correctly.,Fields are filled.,Phone: 0912345678@,
+,,,2,"Click ""Place Order"".","The error ""Valid phone number required"" is displayed.",,
+US06_AC3_TC15_PhoneTooShort,Verify error for phone number that is too short.,User is on the Checkout page.,1,Enter a 5-digit phone number. Fill other fields correctly.,Fields are filled.,Phone: 09123,
+,,,2,"Click ""Place Order"".","The error ""Valid phone number required"" is displayed.",,
+US06_AC3_TC16_PhoneTooLong,Verify error for phone number that is too long.,User is on the Checkout page.,1,Enter an 15-digit phone number. Fill other fields correctly.,Fields are filled.,Phone: 091234567899999,
+,,,2,"Click ""Place Order"".","The error ""Valid phone number required"" is displayed.",,
+US06_AC2_TC17_DoubleClick,Verify system prevents duplicate order submission on double-click.,User is on the Checkout page with all fields filled correctly.,1,"Rapidly click the ""Place Order"" button twice in quick succession.","1. The user is redirected to the order confirmation page.  
+2. Only one unique Order ID is generated and displayed.",,

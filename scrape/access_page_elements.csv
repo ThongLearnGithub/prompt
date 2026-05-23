@@ -1,0 +1,7 @@
+element_id,page_label,page_url,html_tag,visible_text,interaction,playwright_locator,test_coverage_notes
+E001,home,https://shop-buddy-app-67.lovable.app/,button,Add,click,page.get_by_role('button' name='Add'),US08 AC1 guest add
+E002,home,https://shop-buddy-app-67.lovable.app/,toast,Please login to add items to cart,assert_visible,page.get_by_text(/Please login to add items to cart/i),US08 AC1
+E003,orders,https://shop-buddy-app-67.lovable.app/orders,text,Admin Dashboard,assert_hidden,page.get_by_text('Admin Dashboard'),US08 AC2
+E004,orders,https://shop-buddy-app-67.lovable.app/orders,text,Inventory Management,assert_hidden,page.get_by_text('Inventory Management'),US08 AC2
+E005,orders,https://shop-buddy-app-67.lovable.app/orders,text,User Management,assert_hidden,page.get_by_text('User Management'),US08 AC2
+E006,admin,https://shop-buddy-app-67.lovable.app/admin/dashboard,text,404,assert_visible,page.get_by_text(/404|not found/i),US08 AC3 customer blocked

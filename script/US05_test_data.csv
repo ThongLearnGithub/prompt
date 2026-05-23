@@ -1,0 +1,7 @@
+tc_id,tc_group,product_name,unit_price,quantity,expected_result,expected_message,notes
+US05_AC1_Add successfully a single product to the shopping cart,add_single,Wireless Bluetooth Headphones,79.99,1,success,Added to cart,Click product detail then Add to Cart
+US05_AC2_Update Cart Quantity,update_qty,Wireless Bluetooth Headphones,79.99,2,success,,Verify +/- updates count and total price
+US05_AC3_Remove Item from Cart,remove_item,Wireless Bluetooth Headphones,79.99,1,empty_cart,Your cart is empty,Decrement to 0 or use Remove button
+US05_AC4_Add same product multiple times (Cumulative Addition),cumulative_add,Wireless Bluetooth Headphones,79.99,2,success,Added to cart,Add same product twice from home Add button
+US05_AC5_Add Product exceeding available stock,exceed_stock,Wireless Bluetooth Headphones,79.99,0,stock_limit,Only {stock} items available,Increment until stock cap message
+US05_AC6_Add product out of stock,out_of_stock,,0,0,out_of_stock,Out of stock,Add button disabled on out-of-stock product

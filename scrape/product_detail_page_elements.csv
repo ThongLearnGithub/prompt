@@ -1,0 +1,6 @@
+element_id,page_label,page_url,html_tag,visible_text,placeholder,interaction,playwright_locator,test_coverage_notes
+E001,product_detail,https://shop-buddy-app-67.lovable.app/product/{id},button,Add to Cart,,click,page.get_by_role('button' name='Add to Cart'),US05 AC1 add from detail
+E002,product_detail,https://shop-buddy-app-67.lovable.app/product/{id},span,In Stock,,assert_visible,page.get_by_text(/In Stock/i),US05 AC5 stock limit
+E003,product_detail,https://shop-buddy-app-67.lovable.app/product/{id},button,Out of stock,,assert_disabled,page.get_by_role('button' name='Out of stock'),US05 AC6
+E004,home,https://shop-buddy-app-67.lovable.app/,button,Add,,click,product card Add button,US05 AC4 cumulative add
+E005,home,https://shop-buddy-app-67.lovable.app/,h3,Wireless Bluetooth Headphones,,click,page.locator('h3.line-clamp-2'),US05 default product

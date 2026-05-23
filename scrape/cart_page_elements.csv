@@ -1,0 +1,8 @@
+element_id,page_label,page_url,html_tag,visible_text,placeholder,interaction,playwright_locator,test_coverage_notes
+E001,cart,https://shop-buddy-app-67.lovable.app/cart,h1,Shopping Cart,,assert_visible,page.locator('h1'),US05 cart heading
+E002,cart,https://shop-buddy-app-67.lovable.app/cart,button,Proceed to Checkout,,click,page.get_by_text('Proceed to Checkout'),US05/US06 navigate checkout
+E003,cart,https://shop-buddy-app-67.lovable.app/cart,p,Your cart is empty,,assert_visible,page.get_by_text('Your cart is empty'),US05 AC3 empty state
+E004,cart,https://shop-buddy-app-67.lovable.app/cart,button,Continue Shopping,,click,page.get_by_role('button' name='Continue Shopping'),US05 AC3
+E005,cart,https://shop-buddy-app-67.lovable.app/cart,button,+,,click,cart row plus button,US05 AC2 quantity increase
+E006,cart,https://shop-buddy-app-67.lovable.app/cart,button,-,,click,cart row minus button,US05 AC2/AC3 quantity decrease
+E007,cart,https://shop-buddy-app-67.lovable.app/cart,button,Remove,,click,page.get_by_role('button' name='Remove'),US05 AC3 remove line

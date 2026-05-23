@@ -1,0 +1,15 @@
+TC name,Summary,Pre-condition,Steps,Actions,Expectation,Test Data,Actual Result
+US08_AC1_Guest Access Limitation,Redirect guest to login when clicking Add to Cart,Unauthenticated Access user,1,"Click ""Add to Cart""",System directs to Login page,,
+US08_AC2_Customer Access Limitation & Data Privacy,Restrict customer data access and hide admin modules,Logged in successfully to the E-Commerce Tool,1,Click on My Orders,"System shows only user's own order and hides the ""Admin Dashboard"", ""Inventory Management"", ""User Management"" modules",,
+US08_AC3_Customer Direct URL Access Protection,Block customer access to admin URLs,Logged in successfully to the E-Commerce Tool as a registered customer,1,Enter manually admin-only URL into browser address bar (/admin/dashboard),"System denies access and notify ""403 Forbidden"" page
+or System directs to Home page",,
+US08_AC4_Administrator Authority,Allow admin user management CRUD and hide inventory module,Logged in successfully to the E-Commerce Tool as a Aministrator,1,Login to module as User Management,User Management page is displayed successfully,,
+,,,2,"Fill in valid user information or update user information then click ""Save""",New user is created/updated  successfully,,
+,,,3,"Select an existing user and click ""Edit""",User information is editable,,
+,,,4,"Select an existing user and click ""Delete""",Confirmation dialog is displayed,,
+US08_AC5_Staff Permissions,Allow staff inventory and order management and hide admin modules,Logged in successfully to as Warehouse Staff,1,Login to module as Inventory Management,Inventory Management page is displayed,,
+,,,2,"Create product information then click on ""Save""",Product information is created successfully,,
+,,,3,Open product list,Product list is displayed correctly,,
+,,,4,"Select existing product and click ""Edit""",Product information is editable,,
+,,,5,"Select existing product and click ""Delete""",Confirmation dialog is displayed,,
+,,,6,"Update product information and click ""Save""",Product information is updated successfully,,

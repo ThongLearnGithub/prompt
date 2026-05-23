@@ -1,0 +1,6 @@
+tc_id,tc_group,expected_status,expected_message,requires_admin,notes
+US07_AC1_View "My Orders" page,pending_view,Pending Confirmation,,no,Top order shows Pending Confirmation after checkout
+US07_AC2_Order Status Transistion (Confirmation status),status_confirmed,Confirmed,,yes,Requires backend status update by admin
+US07_AC3_Order Status Transistions (Shipping Status),status_shipped,Shipped,,yes,Requires backend status update by admin
+US07_AC4_End-to-End Tracking (Delivery Completion),status_delivered,Delivered,,yes,Requires backend status update by admin
+US07_AC5_Order Cancellation Status,cancel_order,Cancelled,Order cancelled,no,Cancel pending order from My Orders

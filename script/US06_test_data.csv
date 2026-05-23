@@ -1,0 +1,22 @@
+tc_id,tc_group,name,address,phone,payment_method,expected_result,expected_message,expected_url,notes
+US06_AC1_TC01_NavigateToCheckout,navigation,,,,,redirect_checkout,,/checkout,Proceed to Checkout from cart with items
+US06_AC1_TC02_HiddenButtonEmptyCart,empty_cart,,,,,no_checkout_btn,Your cart is empty,/cart,Checkout hidden when cart empty
+US06_AC2_TC01_SuccessfulOrder,success_order,Nguyen Van A,"123 Vo Van Tan, Phuong 6, Quan 3, Thanh pho Ho Chi Minh",0912345678,Cash on Delivery,success,,/order-confirmation,Full happy-path order
+US06_AC2_TC03_BackFromConfirmation,back_confirmation,Nguyen Van A,"123 Vo Van Tan, Phuong 6, Quan 3, Thanh pho Ho Chi Minh",0912345678,Cash on Delivery,no_checkout_form,,,Browser back after order must not show empty checkout
+US06_AC2_TC17_DoubleClick,double_click,Nguyen Van A,"123 Vo Van Tan, Phuong 6, Quan 3, Thanh pho Ho Chi Minh",0912345678,Cash on Delivery,success,,/order-confirmation,Rapid double-click Place Order
+US06_AC3_TC01_EmptyName,validation,,123 Vo Van Tan Phuong 6 Quan 3 Thanh pho Ho Chi Minh,0912345678,,name_error,Name is required,/checkout,
+US06_AC3_TC02_EmptyAddress,validation,Nguyen Van A,,0912345678,,address_error,Shipping Address is required,/checkout,
+US06_AC3_TC03_EmptyPhone,validation,Nguyen Van A,"123 Vo Van Tan, Phuong 6, Quan 3, Thanh pho Ho Chi Minh",,,phone_error,Phone Number is required,/checkout,
+US06_AC3_TC04_AllEmpty,validation,,,,,all_errors,Name is required,/checkout,Three field errors
+US06_AC3_TC05_EmptyNameAndAddress,validation,,,0912345678,,name_address_error,Name is required,/checkout,
+US06_AC3_TC06_EmptyNameAndPhone,validation,,"123 Vo Van Tan, Phuong 6, Quan 3, Thanh pho Ho Chi Minh",,,name_phone_error,Name is required,/checkout,
+US06_AC3_TC07_EmptyAddressAndPhone,validation,Nguyen Van A,,,,address_phone_error,Shipping Address is required,/checkout,
+US06_AC3_TC08_ClearNameError,clear_name,,123 Vo Van Tan Phuong 6 Quan 3 Thanh pho Ho Chi Minh,0912345678,,clear_then_success,,/order-confirmation,Fill name on second submit
+US06_AC3_TC09_ClearPhoneError,clear_phone,Nguyen Van A,"123 Vo Van Tan, Phuong 6, Quan 3, Thanh pho Ho Chi Minh",,,clear_then_success,,/order-confirmation,Fill phone on second submit
+US06_AC3_TC10_ClearAddressError,clear_address,Nguyen Van A,,0912345678,,clear_then_success,,/order-confirmation,Fill address on second submit
+US06_AC3_TC11_InvalidPhoneFormat,phone_invalid,Nguyen Van A,"123 Vo Van Tan, Phuong 6, Quan 3, Thanh pho Ho Chi Minh",09123abcde,,phone_format_error,Valid phone number required,/checkout,
+US06_AC3_TC12_PhoneWithLetters,phone_invalid,Nguyen Van A,"123 Vo Van Tan, Phuong 6, Quan 3, Thanh pho Ho Chi Minh",0912abcde,,phone_format_error,Valid phone number required,/checkout,
+US06_AC3_TC13_PhoneWithMinus,phone_invalid,Nguyen Van A,"123 Vo Van Tan, Phuong 6, Quan 3, Thanh pho Ho Chi Minh",0912-345-678,,phone_format_error,Valid phone number required,/checkout,
+US06_AC3_TC14_PhoneWithSymbols,phone_invalid,Nguyen Van A,"123 Vo Van Tan, Phuong 6, Quan 3, Thanh pho Ho Chi Minh",0912345678@,,phone_format_error,Valid phone number required,/checkout,
+US06_AC3_TC15_PhoneTooShort,phone_invalid,Nguyen Van A,"123 Vo Van Tan, Phuong 6, Quan 3, Thanh pho Ho Chi Minh",09123,,phone_format_error,Valid phone number required,/checkout,
+US06_AC3_TC16_PhoneTooLong,phone_invalid,Nguyen Van A,"123 Vo Van Tan, Phuong 6, Quan 3, Thanh pho Ho Chi Minh",091234567899999,,phone_format_error,Valid phone number required,/checkout,

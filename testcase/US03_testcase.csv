@@ -1,0 +1,18 @@
+TC name,Summary,Pre-condition,Steps,Actions,Expectation ,Test Data,,
+US03_AC1_TC01_SuccessfulLogout,Verify successful logout from an authenticated session.,A user is successfully logged in and is on the Home page. The header displays the user icon.,1,Click the user icon in the header.,"A dropdown menu appears, containing a ""Logout"" option/button.",N/A,,
+,,,2,"Click the ""Logout"" button from the dropdown menu.","1. The user is immediately redirected to the Login page (URL: /login).  
+2. The header updates to the unauthenticated state, displaying the ""Login"" and ""Sign Up"" buttons.",N/A,,
+US03_AC2_TC01_AuthenticatedPageLock,"Verify user cannot return to an authenticated-only page (e.g., My Orders) after logout.","1. User is logged in.  
+2. User navigates to the ""My Orders"" page.  
+3. User logs out and is now on the Login page (/login).",1,"Click the browser's ""Back"" button.","1. The ""My Orders"" page is not displayed.  
+2. The user is either kept on or immediately redirected back to the Login page (/login).",N/A,,
+US03_AC2_TC02_PublicPageLock,"Verify user cannot return to the authenticated state of a public page (e.g., Home Page) after logout.","1. User is logged in and on the Home page (where the header shows the user icon/logout).  
+2. User logs out and is now on the Login page (/login).",1,"Click the browser's ""Back"" button.","1. The authenticated version of the Home page is not displayed.  
+2. The user is either kept on or immediately redirected back to the Login page (/login).",N/A,,
+US03_AC2_TC03_ProductPageLock,Verify user cannot return to a product page viewed while logged in.,"1. User is logged in.  
+2. User navigates to a specific Product Detail Page.  
+3. User logs out and is now on the Login page (/login).",1,"Click the browser's ""Back"" button.","1. The Product Detail Page is not displayed in its authenticated state.  
+2. The user is either kept on or immediately redirected back to the Login page (/login).",N/A,,
+US03_AC2_TC04_CartPageLock,Verify user cannot return to the Shopping Cart page after logout.,"1. User is logged in.  2. User has at least one item in their shopping cart.  3. User navigates to the ""Shopping Cart"" page.  4. User logs out and is now on the Login page (/login).",1,"Click the browser's ""Back"" button.","1. The ""Shopping Cart"" page is not displayed with its previous contents.  
+2. The user is either kept on or immediately redirected back to the Login page (/login).",N/A,,"Your Cart
+Please login to view your cart."

@@ -1,0 +1,22 @@
+tc_id,tc_group,email,password,confirm_password,expected_result,expected_message,check_login_after
+US01_AC1_TC01,navigation,,,,,The Home page loads and Sign Up button is visible and clickable,no
+US01_AC2_TC01_StandardPassword,positive_reg,test.userE@example.com,P@ssword123,P@ssword123,success,Account created! Please check your email to verify.,yes
+US01_AC2_TC02_MinLengthPassword,positive_reg,min.userE@example.com,Pwd@1234,Pwd@1234,success,Account created! Please check your email to verify.,yes
+US01_AC2_TC03_MaxLengthPassword,positive_reg,max.userE@example.com,P@ssword123456789012,P@ssword123456789012,success,Account created! Please check your email to verify.,yes
+US01_AC3_TC01_EmptyEmail,invalid_email,,P@ssword123,P@ssword123,button_disabled,,no
+US01_AC3_TC02_MissingAtSymbol,invalid_email,test.example.com,P@ssword123,P@ssword123,email_error,Please include an '@' in the email address. 'test.example.com' is missing an '@'.,no
+US01_AC3_TC03_MissingUsername,invalid_email,@example.com,P@ssword123,P@ssword123,email_error,Please enter a part followed by '@'. '@example.com' is incomplete.,no
+US01_AC3_TC04_MissingDomain,invalid_email,test@,P@ssword123,P@ssword123,email_error,Please enter a part following '@'. 'test@' is incomplete.,no
+US01_AC3_TC05_SpaceInUserName,invalid_email,test user@example.com,P@ssword123,P@ssword123,email_error,A part followed by '@' should not contain the symbol ' '.,no
+US01_AC3_TC06_SpaceInDomain,invalid_email,test@exam ple.com,P@ssword123,P@ssword123,email_error,A part following '@' should not contain the symbol ' '.,no
+US01_AC4_TC01_EmptyPassword,invalid_password,valid.userE@example.com,,P@ssword123,button_disabled,,no
+US01_AC4_TC02_EmptyConfirm,invalid_password,valid.userE@example.com,P@ssword123,,button_disabled,,no
+US01_AC4_TC03_NoUppercase,invalid_password,valid.userE@example.com,p@ssword123,p@ssword123,password_error,Must contain an uppercase letter,no
+US01_AC4_TC04_NoLowercase,invalid_password,valid.userE@example.com,P@SSWORD123,P@SSWORD123,password_error,Must contain a lowercase letter,no
+US01_AC4_TC05_NoNumber,invalid_password,valid.userE@example.com,P@sswordABC,P@sswordABC,password_error,Must contain a number,no
+US01_AC4_TC06_NoSpecialChar,invalid_password,valid.userE@example.com,Password123,Password123,password_error,Must contain a special character,no
+US01_AC4_TC07_MinLength,invalid_password,valid.userE@example.com,P@ssw12,P@ssw12,password_error,Password must be 8-20 characters,no
+US01_AC4_TC08_MaxLength,invalid_password,valid.userE@example.com,P@ssword1234567890123,P@ssword1234567890123,password_error,Password must be 8-20 characters,no
+US01_AC4_TC09_ErrorPriority,invalid_password,valid.userE@example.com,p@ssword123,P@ssword123,password_error,Must contain an uppercase letter,no
+US01_AC5_TC01_ExactDuplicate,duplicate_email,existing.user@example.com,P@ssword123,P@ssword123,email_error,This email is already registered,no
+US01_AC5_TC02_CaseInsensitive,duplicate_email,Existing.User@example.com,NewP@ss123,NewP@ss123,email_error,This email is already registered,no

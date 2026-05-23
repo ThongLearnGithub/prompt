@@ -1,0 +1,15 @@
+tc_id,tc_group,email,password,expected_result,expected_message,expected_redirect
+US02_AC1_TC01_PositiveNavigation,navigation,,,success,Login button visible on Home page,/login
+US02_AC2_TC01_SuccessfulLogin,positive_login,test.user@example.com,P@ssword123,success,User icon visible in header with Logout option,/
+US02_AC2_TC02_CaseSensitiveFailure,case_sensitive,Test.User@example.com,P@ssword123,success,User icon visible in header with Logout option,/
+US02_AC3_TC01_EmptyEmail,button_disabled,,P@ssword123,button_disabled,Log In button is disabled,
+US02_AC3_TC02_EmptyPassword,button_disabled,test.user@example.com,,button_disabled,Log In button is disabled,
+US02_AC3_TC03_BothEmpty,button_disabled,,,button_disabled,Log In button is disabled,
+US02_AC3_TC04_IncorrectPassword,invalid_credentials,test.user@example.com,WrongP@ss123,error,Invalid email or password,/login
+US02_AC3_TC05_MalformedPassword,invalid_credentials,test.user@example.com,short,error,Invalid email or password,/login
+US02_AC3_TC06_NonRegisteredEmail,invalid_credentials,nonexistent@example.com,AnyP@ss12_,error,Invalid email or password,/login
+US02_AC3_TC07_SpaceInUsername,malformed_email,test user@example.com,AnyP@ss12_,browser_validation,A part followed by '@' should not contain the symbol ' '.,/login
+US02_AC3_TC08_SpaceInDomain,malformed_email,test@exam ple.com,AnyP@ss12_,browser_validation,A part following '@' should not contain the symbol ' '.,/login
+US02_AC3_TC09_MissingAtSymbol,malformed_email,test.example.com,AnyP@ss12_,browser_validation,Please include an '@' in the email address.,/login
+US02_AC3_TC10_MissingUsername,malformed_email,@example.com,AnyP@ss12_,browser_validation,Please enter a part followed by '@'. '@example.com' is incompleted,/login
+US02_AC3_TC11_MissingDomain,malformed_email,test@,AnyP@ss12_,browser_validation,Please enter a part following '@'. 'test@' is incompleted,/login
