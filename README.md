@@ -1,3 +1,7 @@
+# prompt
+
+prompting AI bosch
+
 # Playwright Test Automation Project for ShopHub
 
 This project contains an automated test suite for the ShopHub web application, written in Python using the Pytest and Playwright frameworks.
@@ -18,8 +22,8 @@ Follow these steps to set up your local environment and run the tests.
 First, get the project code onto your local machine.
 ```bash
 # Replace with your actual repository URL
-git clone <your-repository-url>
-cd <your-project-directory>
+git clone https://github.com/ThongLearnGithub/prompt.git
+cd prompt
 ```
 
 ### 2. Create and Activate a Virtual Environment
